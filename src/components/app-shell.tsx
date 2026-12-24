@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="workspace"><div className="avatar">{name ? name.slice(0, 1).toUpperCase() : 'T'}</div><div><b>{name || 'Ruang pribadi'}</b><small>Akun pribadi</small></div><span className="online-dot"/></div>
     <div className="nav-label">MENU</div>
     <nav>{links.map(({ href, label, icon: Icon }) => <Link key={href} href={href} onClick={() => setOpen(false)} className={`nav-link ${path === href || (href === '/planner' && path.startsWith('/planner')) ? 'active' : ''}`}><Icon size={18}/>{label}</Link>)}</nav>
-    <div className="sidebar-bottom"><div className="upgrade-card"><div className="upgrade-icon"><Sparkles size={17}/></div><b>Wujudkan liburan berikutnya</b><p>Sisihkan sedikit demi sedikit untuk perjalanan impian Anda.</p><Link href="/planner/new" className="upgrade-link">Rencanakan liburan <span>â†’</span></Link></div><AnimatedButton onClick={logout} className="nav-link logout"><LogOut size={18}/>Keluar</AnimatedButton></div>
+    <div className="sidebar-bottom"><div className="upgrade-card"><div className="upgrade-icon"><Sparkles size={17}/></div><b>Wujudkan liburan berikutnya</b><p>Sisihkan sedikit demi sedikit untuk perjalanan impian Anda.</p><Link href="/planner/new" className="upgrade-link">Rencanakan liburan <span>{'\u2192'}</span></Link></div><AnimatedButton onClick={logout} className="nav-link logout"><LogOut size={18}/>Keluar</AnimatedButton></div>
   </>;
 
   return <div className="app-layout">
